@@ -5,3 +5,6 @@ __pycache__/
 .ipynb_checkpoints/
 *.db
 tempCodeRunnerFile.py
+models/python src\price_model.py
+dir models
+models/

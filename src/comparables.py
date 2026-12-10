@@ -62,6 +62,15 @@ def find_comparables(listing_id, df, k=10, min_found=5):
         cand = cand[(cand["bedrooms"] - sel["bedrooms"]).abs() <= tol]
     else:
         notes.append("Selected listing has no bedroom value; bedroom filter skipped.")
+    
+    if pd.notna(sel["minimum_nights"]):
+        is_long = cand["minimum_nights"] >= 30
+        same_type = is_long == (sel["minimum_nights"] >= 30)
+        cand = cand[cand["minimum_nights"].notna() & same_type]
+    else:
+        notes.append("Selected listing has no minimum_nights; stay-type filter skipped.")
+
+
 
     n_eligible = len(cand)
     if n_eligible == 0:
