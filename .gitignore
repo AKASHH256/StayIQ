@@ -8,3 +8,5 @@ tempCodeRunnerFile.py
 models/python src\price_model.py
 dir models
 models/
+data/*.csv
+data/cache/
