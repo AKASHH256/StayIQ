@@ -98,7 +98,8 @@ def review_summary(listing_id, max_verify=MAX_VERIFY):
         return {"ok": False, "error": f"No reviews found for listing {listing_id}."}
 
     notes = ["Complaint counts include only sentences that VADER flagged as negative "
-             "and an LLM then confirmed; complaints phrased neutrally can be missed."]
+             "and an LLM then confirmed; complaints phrased neutrally can be missed.",
+             "Theme counts can overlap; use distinct_complaint_sentences for the total."]
     if len(reviews) < 10:
         notes.append(f"Only {len(reviews)} reviews; theme results are weak evidence.")
 
@@ -121,6 +122,7 @@ def review_summary(listing_id, max_verify=MAX_VERIFY):
 
     cache = json.loads(CACHE_PATH.read_text()) if CACHE_PATH.exists() else {}
     calls = 0
+    confirmed_ids = set()
     for it in check:
         key = f"{int(listing_id)}|{it['review_id']}|{it['idx']}|{it['theme']}"
         if key not in cache:
@@ -135,6 +137,7 @@ def review_summary(listing_id, max_verify=MAX_VERIFY):
             t["unverified"] += 1
         elif verdict[0] and verdict[1] == "neg":
             t["confirmed"] += 1
+            confirmed_ids.add((it["review_id"], it["idx"]))
             if len(t["examples"]) < 3:
                 t["examples"].append(it["sentence"][:200])
     for it in skipped:
@@ -151,4 +154,5 @@ def review_summary(listing_id, max_verify=MAX_VERIFY):
                   "examples": t["examples"]}
            for name, t in themes.items()}
     return {"ok": True, "listing_id": int(listing_id), "n_reviews": len(reviews),
-            "themes": out, "llm_calls": calls, "notes": notes}
+            "themes": out, "distinct_complaint_sentences": len(confirmed_ids),
+            "llm_calls": calls, "notes": notes}
