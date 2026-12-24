@@ -1,12 +1,12 @@
 venv/
 .env
-data/raw/
 __pycache__/
 .ipynb_checkpoints/
-*.db
 tempCodeRunnerFile.py
-models/python src\price_model.py
-dir models
+*.db
 models/
-data/*.csv
+data/raw/
+data/docs/
+data/chroma/
 data/cache/
+data/*.csv
