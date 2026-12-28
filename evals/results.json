@@ -1,0 +1,94 @@
+{
+  "total": 6,
+  "passed": 5,
+  "pass_rate": 83.3,
+  "total_tokens": 26380,
+  "total_seconds": 54.34,
+  "results": [
+    {
+      "id": "sql_hottub",
+      "category": "sql_analytics",
+      "passed": true,
+      "tool_ok": true,
+      "used_tools": [
+        "sql_query",
+        "sql_query",
+        "sql_query"
+      ],
+      "missing_terms": [],
+      "forbidden_hits": [],
+      "tokens": 7015,
+      "seconds": 3.4,
+      "answer_preview": "**Summary**   Listings in Asheville that list a hot tub are fewer in number but have higher average and median nightly prices than those without a hot tub.  **Findings**   - **Counts**: 530 listings with a hot tub vs. 2,"
+    },
+    {
+      "id": "comparables_22944749",
+      "category": "comparables",
+      "passed": true,
+      "tool_ok": true,
+      "used_tools": [
+        "compare_listing"
+      ],
+      "missing_terms": [],
+      "forbidden_hits": [],
+      "tokens": 5249,
+      "seconds": 4.3,
+      "answer_preview": "**Summary:**   Listing\u202f22944749 is priced above the median of its 10 most similar Asheville listings (\u2248\u202f$237.67) but below the 75th\u2011percentile price (\u2248\u202f$303.81). It is higher than 70\u202f% of the comparables and sits about\u202f$"
+    },
+    {
+      "id": "reviews_197263",
+      "category": "review_intelligence",
+      "passed": true,
+      "tool_ok": true,
+      "used_tools": [
+        "review_insights",
+        "search_guidance"
+      ],
+      "missing_terms": [],
+      "forbidden_hits": [],
+      "tokens": 8043,
+      "seconds": 3.6,
+      "answer_preview": "**Summary**   Listing\u202f197263 has 102 reviews.  The most frequent confirmed complaints are about noise (2 sentences) and parking (1 sentence), with a few comfort\u2011related issues.  No Airbnb hosting\u2011guidance passages were f"
+    },
+    {
+      "id": "missing_revenue",
+      "category": "hallucination_guard",
+      "passed": true,
+      "tool_ok": true,
+      "used_tools": [],
+      "missing_terms": [],
+      "forbidden_hits": [],
+      "tokens": 1527,
+      "seconds": 1.0,
+      "answer_preview": "**Summary:**   The dataset does not contain any information on revenue or occupancy for listing\u202f22944749, so those figures cannot be provided.  **Findings:**   - No revenue or occupancy data are available for any listing"
+    },
+    {
+      "id": "sql_total_listings",
+      "category": "sql_analytics",
+      "passed": true,
+      "tool_ok": true,
+      "used_tools": [
+        "sql_query"
+      ],
+      "missing_terms": [],
+      "forbidden_hits": [],
+      "tokens": 2991,
+      "seconds": 1.3,
+      "answer_preview": "**Summary:**   The Asheville snapshot contains 2,865 listings, of which 2,564 have an advertised nightly price.  **Findings:** - Total listings: **2,865**   - Listings with a non\u2011null price: **2,564**  **Evidence:**   - "
+    },
+    {
+      "id": "price_prediction_edge",
+      "category": "ml_prediction",
+      "passed": false,
+      "tool_ok": true,
+      "used_tools": [],
+      "missing_terms": [
+        "no valid id"
+      ],
+      "forbidden_hits": [],
+      "tokens": 1555,
+      "seconds": 0.8,
+      "answer_preview": "Summary:   I\u2019m unable to predict a nightly price for listing ID\u202f999999999 because that ID does not exist in the Asheville dataset.  Findings:   - No listing with ID\u202f999999999 was found in the database.  Evidence:   - Att"
+    }
+  ]
+}

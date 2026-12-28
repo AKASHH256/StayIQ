@@ -9,4 +9,5 @@ data/raw/
 data/docs/
 data/chroma/
 data/cache/
+data/traces/
 data/*.csv
